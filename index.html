@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="Book your favorite shows, movies and rate them easily. A responsive booking and rating website.">
+  <meta name="keywords" content="Booking, Shows, Movies, Ratings, Tickets">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Booking Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-coral-100 text-gray-900">
+  <header class="bg-red-600 text-white p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">Show Booking</h1>
+    <nav class="space-x-4">
+      <a href="#shows" class="hover:underline">Shows</a>
+      <a href="#book" class="hover:underline">Book</a>
+      <a href="#ratings" class="hover:underline">Ratings</a>
+      <a href="https://in.bookmyshow.com/explore/home/mumbai" target="_blank" rel="noopener noreferrer" class="hover:underline">
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="text-center p-6 bg-indigo-100">
+      <h2 class="text-3xl font-bold mb-2">Book Your Favorite Shows</h2>
+      <p class="text-lg">Find, book, and rating and  best entertainment shows easily.Enjoy your day and chill</p>
+    </section>
+    <section id="shows" class="p-6">
+      <h3 class="text-2xl font-bold mb-4">Available Shows</h3>
+      <div class="card-container flex gap-4 flex-wrap">
+        <div class="bg-white shadow-lg rounded-lg p-4 w-72">
+          <img src="C:\Users\Shreya\OneDrive\Desktop\AI project\image.html" 
+               class="rounded mb-2 w-full h-40 object-cover" 
+               alt="Poster of Show 1 - Drama Performance">
+          <h4 class="text-lg font-bold">Show 1</h4>
+          <p class="text-sm">A thrilling drama performance.</p>
+          <button class="bg-indigo-600 text-white px-3 py-1 rounded mt-2 book-btn">Book Now</button>
+        </div>
+        <div class="bg-white shadow-lg rounded-lg p-4 w-72">
+          <img src="C:\Users\Shreya\OneDrive\Desktop\AI project\image.html"
+               class="rounded mb-2 w-full h-40 object-cover" 
+               alt="Poster of Show 2 - Comedy Show">
+          <h4 class="text-lg font-bold">Show 2</h4>
+          <p class="text-sm">A Thriller movie of adventure and mystery.</p>
+          <button class="bg-cyran-600 text-white px-3 py-1 rounded mt-2 book-btn">Book Now</button>
+        </div>
+      </div>
+    </section>
+    <section id="book" class="p-6 bg-indigo-50">
+      <h3 class="text-2xl font-bold mb-4">Book Your Ticket</h3>
+      <form id="bookingForm" class="bg-white shadow p-4 rounded max-w-md">
+        <label class="block mb-2">Your Name:</label>
+        <input type="text" class="w-full p-2 border rounded mb-4" required>
+        <label class="block mb-2">Select Show:</label>
+        <select class="w-full p-2 border rounded mb-4">
+          <option>Show 1</option>
+          <option>Show 2</option>
+        </select>
+        <label class="block mb-2">Number of Tickets:</label>
+        <input type="number" class="w-full p-2 border rounded mb-4" min="1" max="10" required>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded">Confirm Booking</button>
+      </form>
+      <p id="bookingMsg" class="mt-3 text-green-600 font-bold"></p>
+    </section>
+    <section id="ratings" class="p-6">
+      <h3 class="text-2xl font-bold mb-4">Rate a Show</h3>
+      <form id="ratingForm" class="bg-white shadow p-4 rounded max-w-md">
+        <label class="block mb-2">Select Show:</label>
+        <select id="ratingShow" class="w-full p-2 border rounded mb-4">
+          <option>Show 1</option>
+          <option>Show 2</option>
+        </select>
+        <label class="block mb-2">Your Rating (1-5):</label>
+        <input id="ratingInput" type="number" min="1" max="5" class="w-full p-2 border rounded mb-4" required>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded">Submit Rating</button>
+      </form>
+      <p id="ratingMsg" class="mt-3 text-green-600 font-bold"></p>
+    </section>
+  </main>
+  <footer class="bg-indigo-600 text-white text-center p-4 mt-6">
+    <p>© 2025 Show Booking Website. All rights reserved.</p>
+  </footer>
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("bookingMsg").innerText = "✅ Booking Confirmed! Enjoy your show.";
+    });
+    document.getElementById("ratingForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      let rating = document.getElementById("ratingInput").value;
+      document.getElementById("ratingMsg").innerText = "⭐ You rated this show " + rating + " out of 5!";
+    });
+  </script>
+</body>
+</html>
